@@ -1,13 +1,14 @@
+import "dotenv/config"
 import express, {Request, Response} from 'express'
 const app = express()
-const port = 8000
+const PORT = process.env.PORT
 
 app.use(express.json())
 
 app.get('/',(req: Request,res: Response): any=>{
-    return res.json({message:"Welcome to Devops Zero to Hero"})
+    return res.json({message:`Welcome to Docker Learning ENV: ${process.env.NODE_ENV}`, port: PORT})
 })
 
-app.listen(port,()=>{
-    console.log(`Listening on PORT ${port}`)
+app.listen(PORT,()=>{
+    console.log(`Listening on PORT ${PORT}`)
 })
