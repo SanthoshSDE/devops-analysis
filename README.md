@@ -7,3 +7,14 @@
 
     docker exec -it <container_name_or_id > sh
 ```
+
+## Docker Debug Commands
+```bash
+docker volume ls
+docker volume inspect devops-analysis_mongo-data
+docker exec -it <mongo_database_container_name/id > mongosh
+
+use users-poc
+show collections
+db.users.find()
+```

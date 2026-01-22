@@ -13,6 +13,7 @@ COPY . /usr/src/app
 # ADD
 ENV NODE_ENV=${NODE_ENV}
 ENV PORT=5000
+ENV DATABASE_URI=${DATABASE_URI}
 
 # Execution & Installation
 RUN npm ci --omit=dev
@@ -23,7 +24,7 @@ RUN chown -R app:app /usr/src/app
 
 USER app
 
-EXPOSE 5001
+EXPOSE 5000
 
 # VOLUME .:/usr/src/app
 

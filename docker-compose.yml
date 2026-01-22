@@ -1,0 +1,30 @@
+services:
+  server:
+    build:
+      context: .
+      args:
+        - NODE_ENV=prod
+    ports:
+      - "5000:5000"
+    networks:
+      - backend
+    volumes:
+      - .:/usr/src/app
+      # - /usr/src/app/node_modules
+    environment:
+      - PORT=5000
+      - DATABASE_URI=mongodb://db:27017/users-poc
+    # Here users-poc is the database name
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    networks:
+      - backend
+    volumes:
+      - mongo-data:/data/db
+    # Here mongo-data is the volume name and /data/db is the default data directory in MongoDB container
+networks:
+  backend:
+volumes:
+  mongo-data:
