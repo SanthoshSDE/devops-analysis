@@ -12,7 +12,7 @@ COPY . /usr/src/app
 
 # ADD
 ENV NODE_ENV=${NODE_ENV}
-ENV PORT=5001
+ENV PORT=5000
 
 # Execution & Installation
 RUN npm ci --omit=dev
@@ -23,13 +23,14 @@ RUN chown -R app:app /usr/src/app
 
 USER app
 
-EXPOSE 5002
-# VOLUME
+EXPOSE 5001
+
+# VOLUME .:/usr/src/app
 
 # The Starting Line(Execution)
 
 # ENTRYPOINT
-CMD ["npm","start"]
+CMD ["npm","run","watch"]
 
 # Advanced Configuration
 

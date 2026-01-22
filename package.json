@@ -3,9 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node index.js",
-    "watch": "nodemon index.js"
+    "watch": "nodemon -L index.js"
   },
   "keywords": [],
   "author": "",
@@ -13,9 +12,7 @@
   "description": "",
   "dependencies": {
     "dotenv": "^17.2.3",
-    "express": "^5.2.1"
-  },
-  "devDependencies": {
+    "express": "5.2.1",
     "nodemon": "^3.1.11"
   }
 }
