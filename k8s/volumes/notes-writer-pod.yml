@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: notes-writer # Name of the Pod
+spec:
+  containers:
+  - name: notes-writer # Name of the Container
+    image: busybox # Using BusyBox image
+    # command: ["/bin/sh", "-c", "while true; do echo 'Hello, Kubernetes!' >> /notes/notes.txt; sleep 5; done"]
+    command: ["sh", "-c", "while true; do echo 'Hello, Kubernetes!' $(date) >> /notes/notes.txt; sleep 5; done"]
+    volumeMounts:
+    - name: notes-volume # Name of the Volume
+      mountPath: /notes # Mount path inside the container
+  volumes:
+  - name: notes-volume 
+    persistentVolumeClaim:
+      claimName: notes-pvc # Reference to the Persistent Volume Claim

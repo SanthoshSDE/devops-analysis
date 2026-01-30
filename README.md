@@ -47,7 +47,15 @@ The above will create a cluster with one master node and two worker nodes
 kubectl config view
 kubectl config get-contexts
 kubectl config current-context
+kubectl config current-context --current --namespace=<namespace>
+
 kubectl config use-context <context_name>
+docker inspect devops-analysis-control-plane --format '{{json .NetworkSettings.Ports}}'
+docker inspect kind-control-plane | grep IPAddress
+docker network inspect kind
+
+
+
 
 # CRUD Operations on Cluster
 kind create cluster --name <cluster name> --config <config.yaml>
@@ -56,10 +64,44 @@ kind delete cluster --name <cluster name>
 
 kubectl get nodes
 kubectl get storageclass
+kubectl describe storageclass <storage_name >
 kubectl get pods -A
+kubectl get pods -o wide
 kubectl get pvc
+kubectl get pv
+kubectl exec -it pod_name -- sh
+
+kubectl apply -f <file_name.yml >
+kubectl delete <resource > <resource_name >
+
+
+kubectl run test --rm -it --image=busybox -- sh
+
+
+# Inside Pod Run
+wget -qO- service_name
 
 ```
+
+## Ingress Controller Installation
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/kind/deploy.yaml
+
+kubectl logs -n ingress-nginx deploy/ingress-nginx-controller
+kubectl get endpoints web
+
+
+```
+
+## Metallb Installation
+
+``
+kubectl apply -f https://raw.githubusercontent.com/metallb/metallb/v0.13.12/config/manifests/metallb-native.yaml
+
+kubectl get pods -n metallb-system
+
+``
 
 
 

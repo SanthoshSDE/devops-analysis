@@ -1,0 +1,12 @@
+1. What is storage class in k8s with real world example
+2. What is EBS or EFS AWS volumes
+3. How to create a statefulset workspace with volumes using mongoDB database and how to access it
+with another deployment step by step
+4. How can we understand pod with init containers with above scenario.
+5. How to access config maps and secrets in a real world nodejs application example
+9. Reading Config maps and secrets through process.env possible?
+6. What happens when pvc storage is morethan pv storage capacity
+7. What is ingress controller with few real world example?
+8. Why apiVersion differs for different resources?
+10. Helm charts
+11. Kustomize
